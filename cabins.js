@@ -1,0 +1,100 @@
+/* =====================================================================
+   ملف بيانات العارض: هذا هو الملف الوحيد الذي تعدّلينه.
+   whatsapp : رقم الواتساب بالصيغة الدولية بدون + ليظهر زر الإرسال
+   options  : لوحات الطلب الداخلية (cop) والخارجية (lop)
+   defaults : اللوحة التي تظهر أولًا في كل كابينة
+   yaw      : الاتجاه الأفقي بالدرجات (0 = منتصف الصورة، موجب = يمين)
+   pitch    : الارتفاع بالدرجات (موجب = أعلى)
+   patches  : أماكن صور اللوحات داخل المشهد، لا تُعدّل يدويًّا
+   ===================================================================== */
+window.VIEWER = {
+ brand: "ألفا الذهبية للمصاعد",
+ site: "alfagolden.com",
+ logo: "logo.png",
+ whatsapp: "",
+ demoNote: "تصميم ثلاثي الأبعاد مبني على صور الكبائن واللوحات، والمقاسات تقريبية",
+ options: {
+  cop: {
+   title: "لوحة الطلب الداخلية",
+   view: "in",
+   look: { yaw: 112, pitch: -6 },
+   items: [
+    { id: "c1", name: "أسود لامع", image: "panels/c1.jpg" },
+    { id: "c2", name: "ستانلس بواجهة سوداء", image: "panels/c2.jpg" },
+    { id: "c3", name: "أبيض", image: "panels/c3.jpg" },
+    { id: "c4", name: "ذهبي بواجهة سوداء", image: "panels/c4.jpg" }
+   ]
+  },
+  lop: {
+   title: "لوحة الطلب الخارجية",
+   view: "lobby",
+   look: { yaw: 24, pitch: -9 },
+   items: [
+    { id: "l1", name: "ستانلس بواجهة سوداء", image: "panels/l1.jpg" },
+    { id: "l2", name: "رمادي هيرلاين بمفتاح", image: "panels/l2.jpg" },
+    { id: "l3", name: "ذهبي بواجهة سوداء", image: "panels/l3.jpg" },
+    { id: "l4", name: "أبيض", image: "panels/l4.jpg" }
+   ]
+  }
+ },
+ cabins: [
+  {
+   id: "wood",
+   name: "الخشب والأسود",
+   about: "جدران خشبية دافئة مع معدن أسود ومرآة خلفية",
+   defaults: { cop: "c1", lop: "l1" },
+   views: {
+    in: {
+     label: "داخل الكابينة",
+     image: "pano/wood-in.jpg",
+     preview: "pano/wood-in-s.jpg",
+     start: { yaw: 12, pitch: -4 },
+     option: "cop",
+     patches: [
+      { id: "c1", image: "pano/wood-in-c1a.jpg", x: 3207, y: 704 },
+      { id: "c1", image: "pano/wood-in-c1b.jpg", x: 2207, y: 864 },
+      { id: "c1", image: "pano/wood-in-c1l.jpg", x: 794, y: 864 },
+      { id: "c2", image: "pano/wood-in-c2a.jpg", x: 3207, y: 705 },
+      { id: "c2", image: "pano/wood-in-c2b.jpg", x: 2207, y: 866 },
+      { id: "c2", image: "pano/wood-in-c2l.jpg", x: 794, y: 866 },
+      { id: "c3", image: "pano/wood-in-c3a.jpg", x: 3207, y: 705 },
+      { id: "c3", image: "pano/wood-in-c3b.jpg", x: 2207, y: 865 },
+      { id: "c3", image: "pano/wood-in-c3l.jpg", x: 794, y: 863 },
+      { id: "c4", image: "pano/wood-in-c4a.jpg", x: 3207, y: 705 },
+      { id: "c4", image: "pano/wood-in-c4b.jpg", x: 2207, y: 866 },
+      { id: "c4", image: "pano/wood-in-c4l.jpg", x: 794, y: 866 }
+     ],
+     spots: [
+      { yaw: 180, pitch: -6, go: "lobby", title: "الخروج إلى الردهة" },
+      { yaw: 115, pitch: 27, panel: "cop", title: "لوحة الطلب الداخلية" },
+      { yaw: 0, pitch: 4, title: "المرآة الخلفية", text: "مرآة بكامل الارتفاع من لوحين في منتصف الجدار الخلفي." },
+      { yaw: 24, pitch: -36, title: "الدرابزين", text: "درابزين مستقيم من الستانلس المصقول على الجدار الخلفي." },
+      { yaw: -72, pitch: 2, title: "الجدران الجانبية", text: "ألواح خشبية بلون دافئ، مع وزرة سوداء أسفل الجدار." },
+      { yaw: 140, pitch: 2, title: "الإنتركم", text: "سماعة اتصال داخلي بيضاء بجانب لوحة الطلب." },
+      { yaw: -35, pitch: 52, title: "السقف", text: "إطار أسود مقسّم إلى لوحات إضاءة بيضاء، مع فتحة تهوية في المنتصف." },
+      { yaw: -40, pitch: -58, title: "الأرضية", text: "رخام فاتح بإطار عريض من الرخام الداكن." }
+     ]
+    },
+    lobby: {
+     label: "ردهة المصعد",
+     image: "pano/wood-lobby.jpg",
+     preview: "pano/wood-lobby-s.jpg",
+     start: { yaw: 6, pitch: -4 },
+     option: "lop",
+     patches: [
+      { id: "l1", image: "pano/wood-lobby-l1h.jpg", x: 2297, y: 1024 },
+      { id: "l2", image: "pano/wood-lobby-l2h.jpg", x: 2297, y: 1024 },
+      { id: "l3", image: "pano/wood-lobby-l3h.jpg", x: 2297, y: 1024 },
+      { id: "l4", image: "pano/wood-lobby-l4h.jpg", x: 2297, y: 1024 }
+     ],
+     spots: [
+      { yaw: 0, pitch: -8, go: "in", title: "الدخول إلى الكابينة" },
+      { yaw: 33.5, pitch: -11, panel: "lop", title: "لوحة الطلب الخارجية" },
+      { yaw: -22, pitch: 4, title: "إطار الباب", text: "إطار خشبي داكن وعميق حول باب أسود يفتح من المنتصف." },
+      { yaw: 33, pitch: 10, title: "الإنتركم الخارجي", text: "سماعة اتصال بيضاء فوق لوحة الطلب." }
+     ]
+    }
+   }
+  }
+ ]
+};
