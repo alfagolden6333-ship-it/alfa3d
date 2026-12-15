@@ -95,6 +95,61 @@ window.VIEWER = {
      ]
     }
    }
+  },
+  {
+   id: "gold",
+   name: "الشمبانيا الكلاسيكية",
+   about: "معدن شمبانيا بنقوش هندسية وأرضية كريمية",
+   defaults: { cop: "c4", lop: "l3" },
+   views: {
+    in: {
+     label: "داخل الكابينة",
+     image: "pano/gold-in.jpg",
+     preview: "pano/gold-in-s.jpg",
+     start: { yaw: 12, pitch: -4 },
+     option: "cop",
+     patches: [
+      { id: "c1", image: "pano/gold-in-c1a.jpg", x: 3207, y: 704 },
+      { id: "c1", image: "pano/gold-in-c1b.jpg", x: 2207, y: 864 },
+      { id: "c1", image: "pano/gold-in-c1l.jpg", x: 794, y: 864 },
+      { id: "c2", image: "pano/gold-in-c2a.jpg", x: 3207, y: 705 },
+      { id: "c2", image: "pano/gold-in-c2b.jpg", x: 2207, y: 865 },
+      { id: "c2", image: "pano/gold-in-c2l.jpg", x: 794, y: 865 },
+      { id: "c3", image: "pano/gold-in-c3a.jpg", x: 3207, y: 706 },
+      { id: "c3", image: "pano/gold-in-c3b.jpg", x: 2207, y: 865 },
+      { id: "c3", image: "pano/gold-in-c3l.jpg", x: 794, y: 865 },
+      { id: "c4", image: "pano/gold-in-c4a.jpg", x: 3207, y: 705 },
+      { id: "c4", image: "pano/gold-in-c4b.jpg", x: 2207, y: 865 },
+      { id: "c4", image: "pano/gold-in-c4l.jpg", x: 794, y: 865 }
+     ],
+     spots: [
+      { yaw: 180, pitch: -6, go: "lobby", title: "الخروج إلى الردهة" },
+      { yaw: 115, pitch: 27, panel: "cop", title: "لوحة الطلب الداخلية" },
+      { yaw: 0, pitch: 4, title: "المرآة الخلفية", text: "مرآة بكامل الارتفاع بخطوط رأسية محفورة على الجانبين." },
+      { yaw: -72, pitch: 4, title: "الجدران الجانبية", text: "معدن شمبانيا لامع بإطار هندسي محفور وزوايا متشابكة." },
+      { yaw: -35, pitch: 52, title: "السقف", text: "لوحة إضاءة كبيرة واحدة، مع وحدة إضاءة في كل زاوية." },
+      { yaw: -40, pitch: -58, title: "الأرضية", text: "رخام كريمي بإطار بني تتشابك المربعات في زواياه." }
+     ]
+    },
+    lobby: {
+     label: "ردهة المصعد",
+     image: "pano/gold-lobby.jpg",
+     preview: "pano/gold-lobby-s.jpg",
+     start: { yaw: 6, pitch: -4 },
+     option: "lop",
+     patches: [
+      { id: "l1", image: "pano/gold-lobby-l1h.jpg", x: 2297, y: 1024 },
+      { id: "l2", image: "pano/gold-lobby-l2h.jpg", x: 2297, y: 1024 },
+      { id: "l3", image: "pano/gold-lobby-l3h.jpg", x: 2297, y: 1024 },
+      { id: "l4", image: "pano/gold-lobby-l4h.jpg", x: 2297, y: 1024 }
+     ],
+     spots: [
+      { yaw: 0, pitch: -8, go: "in", title: "الدخول إلى الكابينة" },
+      { yaw: 33.5, pitch: -11, panel: "lop", title: "لوحة الطلب الخارجية" },
+      { yaw: -22, pitch: 4, title: "إطار الباب", text: "إطار بلون الشمبانيا حول باب من المعدن نفسه يفتح من المنتصف." }
+     ]
+    }
+   }
   }
  ]
 };
