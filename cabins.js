@@ -39,6 +39,64 @@ window.VIEWER = {
  },
  cabins: [
   {
+   id: "oval",
+   name: "المرآة البيضاوية",
+   about: "خشب بألواح منحنية على معدن أسود عاكس",
+   defaults: { cop: "c2", lop: "l1" },
+   views: {
+    in: {
+     label: "داخل الكابينة",
+     image: "pano/oval-in.jpg",
+     preview: "pano/oval-in-s.jpg",
+     start: { yaw: 16, pitch: 2 },
+     option: "cop",
+     patches: [
+      { id: "c1", image: "pano/oval-in-c1a.jpg", x: 3140, y: 704 },
+      { id: "c1", image: "pano/oval-in-c1b.jpg", x: 1683, y: 864 },
+      { id: "c1", image: "pano/oval-in-c1l.jpg", x: 274, y: 796 },
+      { id: "c2", image: "pano/oval-in-c2a.jpg", x: 3140, y: 705 },
+      { id: "c2", image: "pano/oval-in-c2b.jpg", x: 1683, y: 865 },
+      { id: "c2", image: "pano/oval-in-c2l.jpg", x: 274, y: 797 },
+      { id: "c3", image: "pano/oval-in-c3a.jpg", x: 3140, y: 705 },
+      { id: "c3", image: "pano/oval-in-c3b.jpg", x: 1683, y: 865 },
+      { id: "c3", image: "pano/oval-in-c3l.jpg", x: 274, y: 797 },
+      { id: "c4", image: "pano/oval-in-c4a.jpg", x: 3140, y: 705 },
+      { id: "c4", image: "pano/oval-in-c4b.jpg", x: 1683, y: 865 },
+      { id: "c4", image: "pano/oval-in-c4l.jpg", x: 274, y: 797 }
+     ],
+     look: { yaw: 150, pitch: -6 },
+     spots: [
+      { yaw: 180, pitch: -13, go: "lobby", title: "الخروج إلى الردهة" },
+      { yaw: 141, pitch: 26, panel: "cop", title: "لوحة الطلب الداخلية" },
+      { yaw: 0, pitch: 8, title: "المرآة البيضاوية", text: "مرآة بيضاوية داخل إطار خشبي منحنٍ في منتصف الجدار الخلفي." },
+      { yaw: -92, pitch: -8, title: "الجدران الجانبية", text: "ألواح خشبية منحنية ومتداخلة بحواف معدنية لامعة، تظهر بينها خلفية من المعدن الأسود العاكس." },
+      { yaw: -30, pitch: 62, title: "السقف", text: "سقف أسود عاكس تتوسطه وردة إضاءة بثماني بتلات، تحيط بها حلقات من النقاط المضيئة." },
+      { yaw: -35, pitch: -60, title: "الأرضية", text: "رخام أحمر داكن بعروق بيضاء." }
+     ]
+    },
+    lobby: {
+     label: "ردهة المصعد",
+     image: "pano/oval-lobby.jpg",
+     preview: "pano/oval-lobby-s.jpg",
+     start: { yaw: 8, pitch: -4 },
+     option: "lop",
+     patches: [
+      { id: "l1", image: "pano/oval-lobby-l1h.jpg", x: 2229, y: 1024 },
+      { id: "l2", image: "pano/oval-lobby-l2h.jpg", x: 2229, y: 1024 },
+      { id: "l3", image: "pano/oval-lobby-l3h.jpg", x: 2229, y: 1024 },
+      { id: "l4", image: "pano/oval-lobby-l4h.jpg", x: 2229, y: 1024 }
+     ],
+     look: { yaw: 20, pitch: -9 },
+     spots: [
+      { yaw: 0, pitch: -9, go: "in", title: "الدخول إلى الكابينة" },
+      { yaw: 31, pitch: -12, panel: "lop", title: "لوحة الطلب الخارجية" },
+      { yaw: -23, pitch: 4, title: "إطار الباب", text: "إطار عريض من الحجر الطبيعي، بداخله إطار من الستانلس المصقول." },
+      { yaw: 31, pitch: 6, title: "الإنتركم الخارجي", text: "سماعة اتصال بيضاء فوق لوحة الطلب." }
+     ]
+    }
+   }
+  },
+  {
    id: "wood",
    name: "الخشب والأسود",
    about: "جدران خشبية دافئة مع معدن أسود ومرآة خلفية",

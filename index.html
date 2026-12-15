@@ -158,8 +158,8 @@ async function patched(img,s,me){const k=s.option,id=k&&sel(k),ps=(s.patches||[]
     gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,gl.RGB,gl.UNSIGNED_BYTE,q)});
   dirty=true;return t}
 async function choose(k,id){pick[k]=id;renderOpts();hash();const o=V.options[k],s=cab.views[o.view];if(!s)return;
-  if(view!==o.view)return open(cab.id,o.view,{look:o.look});
-  glide(o.look);if(live){const me=token;try{const t=await patched(live,s,me);if(t){if(pick[k]===id)show(t,true);else gl.deleteTexture(t)}}catch(e){toast('تعذّر تحميل اللوحة. أعد المحاولة.')}}}
+  if(view!==o.view)return open(cab.id,o.view,{look:s.look||o.look});
+  glide(s.look||o.look);if(live){const me=token;try{const t=await patched(live,s,me);if(t){if(pick[k]===id)show(t,true);else gl.deleteTexture(t)}}catch(e){toast('تعذّر تحميل اللوحة. أعد المحاولة.')}}}
 let aim=null;function glide(a){if(reduce){yaw=a.yaw;pitch=a.pitch;dirty=true}else aim={...a};vy=vp=0;idle=performance.now()+6000}
 function renderOpts(){const b=$('optsB');b.textContent='';for(const[k,o]of Object.entries(V.options||{})){const g=document.createElement('div');g.className='grp'+(o.view===view?' cur':'');const h=document.createElement('h3');h.textContent=o.title+': '+item(k).name;const r=document.createElement('div');r.className='pk';
     for(const x of o.items){const n=document.createElement('button'),i=new Image(),t=document.createElement('span');n.id='pk-'+x.id;i.src=x.image;i.alt='';t.textContent=x.name;n.append(i,t);n.setAttribute('aria-pressed',x.id===sel(k));n.onclick=()=>choose(k,x.id).then(()=>$('pk-'+x.id)?.focus({preventScroll:true}));r.append(n)}g.append(h,r);b.append(g)}
