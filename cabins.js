@@ -150,6 +150,61 @@ window.VIEWER = {
      ]
     }
    }
+  },
+  {
+   id: "dark",
+   name: "الستانلس الداكن",
+   about: "ستانلس داكن مع زجاج أسود وخطّي إضاءة",
+   defaults: { cop: "c2", lop: "l2" },
+   views: {
+    in: {
+     label: "داخل الكابينة",
+     image: "pano/dark-in.jpg",
+     preview: "pano/dark-in-s.jpg",
+     start: { yaw: 40, pitch: -2 },
+     option: "cop",
+     patches: [
+      { id: "c1", image: "pano/dark-in-c1a.jpg", x: 3207, y: 704 },
+      { id: "c1", image: "pano/dark-in-c1b.jpg", x: 2207, y: 864 },
+      { id: "c1", image: "pano/dark-in-c1l.jpg", x: 794, y: 864 },
+      { id: "c2", image: "pano/dark-in-c2a.jpg", x: 3207, y: 705 },
+      { id: "c2", image: "pano/dark-in-c2b.jpg", x: 2207, y: 863 },
+      { id: "c2", image: "pano/dark-in-c2l.jpg", x: 794, y: 865 },
+      { id: "c3", image: "pano/dark-in-c3a.jpg", x: 3207, y: 705 },
+      { id: "c3", image: "pano/dark-in-c3b.jpg", x: 2207, y: 862 },
+      { id: "c3", image: "pano/dark-in-c3l.jpg", x: 794, y: 865 },
+      { id: "c4", image: "pano/dark-in-c4a.jpg", x: 3207, y: 705 },
+      { id: "c4", image: "pano/dark-in-c4b.jpg", x: 2207, y: 864 },
+      { id: "c4", image: "pano/dark-in-c4l.jpg", x: 794, y: 865 }
+     ],
+     spots: [
+      { yaw: 180, pitch: -6, go: "lobby", title: "الخروج إلى الردهة" },
+      { yaw: 115, pitch: 27, panel: "cop", title: "لوحة الطلب الداخلية" },
+      { yaw: 0, pitch: 4, title: "الجدار الخلفي", text: "لوح عريض من الستانلس الداكن المصقول، يحدّه خطّا إضاءة رأسيان." },
+      { yaw: -82, pitch: 4, title: "الجدران الجانبية", text: "ستانلس داكن يتوسطه لوح عاكس داكن." },
+      { yaw: -35, pitch: 52, title: "السقف", text: "أربع لوحات إضاءة مربعة داخل إطار أسود، مع وحدات إضاءة حول المحيط." },
+      { yaw: -40, pitch: -58, title: "الأرضية", text: "رخام أبيض معرّق بإطار من الرخام الأسود وخط داخلي رفيع." }
+     ]
+    },
+    lobby: {
+     label: "ردهة المصعد",
+     image: "pano/dark-lobby.jpg",
+     preview: "pano/dark-lobby-s.jpg",
+     start: { yaw: 6, pitch: -4 },
+     option: "lop",
+     patches: [
+      { id: "l1", image: "pano/dark-lobby-l1h.jpg", x: 2297, y: 1024 },
+      { id: "l2", image: "pano/dark-lobby-l2h.jpg", x: 2297, y: 1024 },
+      { id: "l3", image: "pano/dark-lobby-l3h.jpg", x: 2297, y: 1024 },
+      { id: "l4", image: "pano/dark-lobby-l4h.jpg", x: 2297, y: 1024 }
+     ],
+     spots: [
+      { yaw: 0, pitch: -8, go: "in", title: "الدخول إلى الكابينة" },
+      { yaw: 33.5, pitch: -11, panel: "lop", title: "لوحة الطلب الخارجية" },
+      { yaw: -22, pitch: 4, title: "إطار الباب", text: "إطار خشبي داكن وعميق حول باب من الستانلس الداكن." }
+     ]
+    }
+   }
   }
  ]
 };
