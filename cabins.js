@@ -11,7 +11,7 @@ window.VIEWER = {
  brand: "ألفا الذهبية للمصاعد",
  site: "alfagolden.com",
  logo: "logo.png",
- whatsapp: "",
+ whatsapp: "966506086333",
  demoNote: "تصميم ثلاثي الأبعاد مبني على صور الكبائن واللوحات، والمقاسات تقريبية",
  options: {
   cop: {
