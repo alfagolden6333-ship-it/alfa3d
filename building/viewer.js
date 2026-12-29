@@ -8,7 +8,7 @@ const FL=[['all','المبنى'],['ground','المواقف'],['first','الأر�
 const TXT={all:['مكونات المبنى','مواقف، ودور أرضي، وأربعة أدوار متكررة تضم 12 شقة. اختر دورًا لاستعراضه.'],ground:['المواقف','مواقف سيارات أسفل المبنى، مع مدخل ومصعد وسلّمين.'],first:['الدور الأرضي','تقسيم هذا الدور يُضاف لاحقًا.'],typ:['الأدوار المتكررة','أربعة أدوار، 3 شقق في كل دور: شقتان أماميتان متماثلتان وشقة خلفية.']};
 const DESC={b:'غرفتا نوم، ومجلس، وصالة، ومطبخ بمستودع، و3 دورات مياه.',p:'3 غرف نوم إحداها رئيسية، ومجلس، وصالة، ومطبخ، و4 دورات مياه.'};DESC.y=DESC.b;
 let cur='all',sel=null,spin=false,top=false,fly=null,stg=0,tour=null,ready=false;
-const R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,phone?1.5:2));
+let R;try{R=new T.WebGLRenderer({antialias:true})}catch(e){$('load').textContent='هذا المتصفح لا يدعم العرض ثلاثي الأبعاد. حدّث المتصفح أو افتح الرابط من جهاز آخر.';throw e}R.setPixelRatio(Math.min(devicePixelRatio,phone?1.5:2));
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.toneMapping=T.NeutralToneMapping;R.toneMappingExposure=.92;stage.prepend(R.domElement);
 const S=new T.Scene,cam=new T.PerspectiveCamera(32,1,2,900),oc=new OrbitControls(cam,R.domElement);
 oc.enableDamping=true;oc.minDistance=8;oc.maxDistance=190;oc.autoRotateSpeed=.7;
