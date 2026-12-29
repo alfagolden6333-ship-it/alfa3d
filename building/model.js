@@ -15,7 +15,9 @@ const m=(color,roughness=.85,o={})=>new T.MeshStandardMaterial({color,roughness,
 const MT={};
 function mats(){Object.assign(MT,{wall:m('#f3eee4'),cap:m('#8b7f6a'),marble:m('#fff',.45,{map:marble()}),wood:m('#fff',.6,{map:wood()}),tile:m('#fff',.4,{map:tile()}),rug:m('#fff',1,{map:rug()}),
  sofa:m('#cdbfa6',1),cush:m('#8f7a3c',1),linen:m('#f7f3ea',1),throw:m('#8d8a78',1),oak:m('#8a6444',.6),dark:m('#3a2f27',.6),stone:m('#ddd6ca',.3),white:m('#ffffff',.3),glass:m('#9fc0cc',.1,{transparent:true,opacity:.35,depthWrite:false}),gold:m('#a29337',.35,{metalness:.7}),slab:m('#cfc7b8'),conc:m('#c9c1b3'),
- asphalt:m('#8d8b8c',.95),line:m('#f3eee4'),tyre:m('#1f1e1e'),carA:m('#e9e6df',.3,{metalness:.35}),carB:m('#6f665c',.3,{metalness:.5}),carC:m('#3f4248',.3,{metalness:.5}),cglass:m('#1d232b',.08,{metalness:.6}),leaf:m('#7d8445',.9,{side:T.DoubleSide}),leafd:m('#5b6636',.9,{side:T.DoubleSide}),bark:m('#6b5038')})}
+ asphalt:m('#8d8b8c',.95),line:m('#f3eee4'),tyre:m('#1f1e1e'),...Object.fromEntries(Object.entries({carA:'#f1efe9',carB:'#0d0e11',carC:'#5d6168',carD:'#1a2740',carE:'#8d7a5c'}).map(([k,c])=>[k,new T.MeshPhysicalMaterial({color:c,metalness:k==='carA'?.1:.45,roughness:.28,clearcoat:1,clearcoatRoughness:.04,side:T.DoubleSide,envMapIntensity:1.3})])),
+ cglass:m('#11161c',.05,{metalness:.7,side:T.DoubleSide,envMapIntensity:1.3}),chrome:m('#dfe1e4',.16,{metalness:.95}),lamp:m('#ffffff',.2,{emissive:'#f4f7ff',emissiveIntensity:.9}),tail:m('#a01218',.25,{emissive:'#d0141c',emissiveIntensity:.6}),
+ leaf:m('#7d8445',.9,{side:T.DoubleSide}),leafd:m('#5b6636',.9,{side:T.DoubleSide}),bark:m('#6b5038')})}
 class Kit{constructor(){this.l={}}
  put(k,g){g=g.index?g.toNonIndexed():g;(this.l[k]??=[]).push(g);return g}
  b(k,x0,x1,z0,z1,y0,y1){if(x0>x1)[x0,x1]=[x1,x0];if(z0>z1)[z0,z1]=[z1,z0];const g=new T.BoxGeometry(x1-x0,y1-y0,z1-z0);this.put(k,g.translate((x0+x1)/2,(y0+y1)/2,(z0+z1)/2))}
@@ -71,16 +73,47 @@ const coreWalls=[[1541,435,1702,446],[1541,446,1552,707],[1691,446,1702,707],[16
 function lower(kit,cap){for(const[a,b,c,d]of coreWalls)for(const f of a===1541||a===1691?[y=>y,M]:[y=>y]){kit.b('wall',X(f(b)),X(f(d)),Z(a),Z(c),0,CUT);kit.b('cap',X(f(b)),X(f(d)),Z(a),Z(c),CUT,CUT+.01)}
  for(const[x,z]of COL){kit.b('wall',x-.25,x+.25,z-.25,z+.25,0,CUT);kit.b('cap',x-.25,x+.25,z-.25,z+.25,CUT,CUT+.01)}}
 export const setback=outline.map(([x,z])=>[x,z>21.9?21.11:z>20?20.55:z]);
-function car(kit,x,z,c,s=1){const L=2.35,sh=(P,k,w)=>{const g=new T.ExtrudeGeometry(new T.Shape(P.map(p=>new T.Vector2(...p))),{depth:w-.12,bevelEnabled:true,bevelSize:.06,bevelThickness:.06,bevelSegments:2});g.translate(0,0,-(w-.12)/2);g.rotateY(Math.PI/2*s);g.translate(x,0,z);kit.put(k,g)};
- sh([[-L,.3],[L,.3],[L,.62],[L-.15,.8],[1.05,.95],[-1.75,1.0],[-L,.9]],c,1.8);sh([[1.05,.95],[.35,1.4],[-1.15,1.42],[-1.8,1.0]],'cglass',1.56);sh([[.3,1.4],[.2,1.46],[-1.05,1.47],[-1.12,1.42]],c,1.4);
- for(const a of[-1.4,1.42])for(const b of[-.82,.82]){const g=new T.CylinderGeometry(.33,.33,.22,18);g.rotateZ(Math.PI/2);g.translate(x+b,.33,z+a*s*-1);kit.put('tyre',g)}}
+// unbranded luxury sedan or SUV, lofted from cross sections. +x is the nose
+const lerp=(P,x)=>{let i=1;while(i<P.length-1&&x<P[i][0])i++;const[a,p]=P[i-1],[b,q]=P[i],t=Math.min(1,Math.max(0,(a-x)/(a-b))),e=t*t*(3-2*t)*.5+t*.5;return p+(q-p)*e};
+function loft(rings,caps){const n=rings[0].length,p=[],ix=[];for(const r of rings)for(const v of r)p.push(...v);for(let i=0;i<rings.length-1;i++)for(let k=0;k<n-1;k++){const a=i*n+k;ix.push(a,a+1,a+n,a+1,a+n+1,a+n)}
+ if(caps)for(const i of[0,rings.length-1]){const r=rings[i],c=p.length/3;for(const v of r)p.push(...v);p.push(r[0][0]+(i?-.03:.03),(r[0][1]+r[n>>1][1])/2,0);for(let k=0;k<n;k++){const e=(k+1)%n;i?ix.push(c+k,c+e,c+n):ix.push(c+e,c+k,c+n)}}
+ const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(p.length/3*2),2));g.setIndex(ix);g.computeVertexNormals();return g}
+function car(kit,x0,z0,c,s=1,suv=false){const put=(k,g)=>{g.rotateY(Math.PI/2*s);g.translate(x0,0,z0);kit.put(k,g)},bx=(k,a,b,y0,y1,z1,z2)=>put(k,new T.BoxGeometry(b-a,y1-y0,z2-z1).translate((a+b)/2,(y0+y1)/2,(z1+z2)/2)),two=f=>{f(1);f(-1)};
+ const L=2.56,R=suv?.4:.365,A=R+.055,WX=[1.56,-1.5],lo=suv?.34:.21;
+ const top=suv?[[2.56,.98],[2.4,1.1],[1.2,1.19],[.95,1.2],[-2.3,1.22],[-2.56,1.12]]:[[2.56,.7],[2.4,.8],[1.3,.955],[1,.98],[-1.6,1.03],[-2.35,1.02],[-2.56,.92]];
+ const hw=x=>{const t=Math.abs(x)/L;return(suv?.98:.955)*(1-.17*t**7)};
+ const bot=x=>{let y=lo+(Math.abs(x)>2.2?.06*(Math.abs(x)-2.2)/.36:0);for(const w of WX){const d=Math.abs(x-w);if(d<A)y=Math.max(y,R+Math.sqrt(A*A-d*d))}return y};
+ const sideZ=(x,y)=>hw(x)*(.95+.05*Math.sin(Math.PI*Math.min(1,Math.max(0,(y-lo)/(lerp(top,x)-.12-lo))*.95+.02))),line=(k,P,rad,q)=>put(k,new T.TubeGeometry(new T.CatmullRomCurve3(P.map(([x,y])=>new T.Vector3(x,y,q*sideZ(x,y)))),24,rad,5));
+ const X=[];for(let i=0;i<=110;i++)X.push(L*(1-2*i/110));
+ put(c,loft(X.map(x=>{const w=hw(x),yt=lerp(top,x),yb=bot(x),ys=yt-.12,h=[];for(let k=0;k<=8;k++){const t=k/8,y=yb+(ys-yb)*t,u=(y-lo)/(ys-lo);h.push([x,y,sideZ(x,y)])}for(let k=1;k<=6;k++){const a=k/6*Math.PI/2;h.push([x,ys+.12*Math.sin(a),w*.95-.2*(1-Math.cos(a))])}for(const f of[.6,.3])h.push([x,yt+.025*(1-f),w*.8*f]);return[...h,[x,yt+.028,0],...h.slice().reverse().map(([a,b,d])=>[a,b,-d])]}),true));
+ bx('tyre',-2.35,2.35,lo+.02,R*2-.02,-.7,.7);
+ // greenhouse, roof skin and pillars
+ const F=suv?[[.98,1.18],[.3,1.66],[-.4,1.74],[-1.7,1.71],[-2.02,1.6],[-2.42,1.2]]:[[1.05,.96],[.25,1.36],[-.35,1.43],[-.95,1.4],[-1.75,1.12],[-2.05,1.01]],x1=F[0][0],x2=F.at(-1)[0],G=[];for(let i=0;i<=36;i++)G.push(x1+(x2-x1)*i/36);
+ const wb=.86,wt=.64,yb=suv?1.15:.93,ring=(x,o=0)=>{const y=lerp(F,x)+o,f=(y-yb)/((suv?1.74:1.43)-yb),w=wb-(wb-wt)*f,h=[[x,yb,wb+o],[x,yb+(y-yb)*.5,(wb+w)/2+.012+o],[x,y-.05*f,w+o],[x,y-.015*f,w-.04],[x,y,w-.12],[x,y+.012,w*.4]];return[...h,[x,y+.016,0],...h.slice().reverse().map(([a,b,d])=>[a,b,-d])]};
+ put('cglass',loft(G.map(x=>ring(x)),false));
+ const r0=suv?.3:.18,r1=suv?-2:-.98,Q=[];for(let i=0;i<=18;i++)Q.push(r0+(r1-r0)*i/18);put(c,loft(Q.map(x=>ring(x,.012).slice(2,-2)),false));
+ two(q=>{const e=G.map(x=>{const r=ring(x,.006)[2];return new T.Vector3(r[0],r[1],r[2]*q)});put(c,new T.TubeGeometry(new T.CatmullRomCurve3(e),40,.034,7));
+  put('chrome',new T.TubeGeometry(new T.CatmullRomCurve3([x1-.12,.3,-.6,x2+.25].map(x=>new T.Vector3(x,yb+.075,(wb+.015)*q))),20,.014,6));
+  const pb=suv?-.42:-.38,yt=lerp(F,pb);put('tyre',new T.CylinderGeometry(.034,.034,yt-yb-.04,6).rotateX(-q*Math.atan((wb-wt)/(yt-yb))).translate(pb,(yt+yb)/2,q*(wb+wt+.06)/2));
+  // mirror, handles, sill, door cuts
+  put(c,new T.SphereGeometry(.1,12,8).scale(.75,.62,1.1).translate(.72,yb+.14,q*1.02));const seq=(a,b,n,f)=>Array.from({length:n+1},(_,i)=>f(a+(b-a)*i/n));for(const h of[.05,-.98])line('chrome',seq(h-.1,h+.1,4,x=>[x,yb-.19]),.013,q);
+  line('chrome',seq(-.98,1.04,12,x=>[x,lo+.09]),.012,q);line(c,seq(-2.2,2.1,20,x=>[x,yb-.27+x*-.012]),.011,q);for(const d of[.8,-.36,-1.04])line('tyre',seq(lo+.14,lerp(top,d)-.13,6,y=>[d+(d<-1?(.5-(y-lo))*-.12:0),Math.max(y,bot(d)+.02)]),.005,q);
+  // slim lamps
+  const ly=suv?.93:.655;put('lamp',new T.BoxGeometry(.16,.055,.4).rotateY(q*.32).translate(2.47,ly,q*.6));put('tyre',new T.BoxGeometry(.13,.1,.42).rotateY(q*.32).translate(2.475,ly-.02,q*.6));
+  put('tail',new T.BoxGeometry(.14,.065,.5).rotateY(-q*.25).translate(-2.47,suv?1:.83,q*.55));bx('chrome',-2.6,-2.5,lo+.1,lo+.16,q*.55-.1,q*.55+.1);
+  for(const w of WX){const at=(k,r,a,b,n=36)=>put(k,new T.CylinderGeometry(r,r,b-a,n).rotateX(Math.PI/2).translate(w,R,q*(a+b)/2)),Z=hw(w)*.955;at('tyre',R,Z-.24,Z);at('chrome',R*.78,Z-.03,Z+.004);at('tyre',R*.72,Z-.02,Z+.008);at('chrome',R*.17,Z,Z+.028,16);
+   for(let k=0;k<10;k++){const g=new T.BoxGeometry(R*.62,.034,.022);g.translate(R*.42,0,0);g.rotateZ(k*Math.PI/5);g.translate(w,R,q*(Z+.013));put('chrome',g)}}});
+ // upright grille with fine vertical bars, lower intake, rear light bar and plate panels
+ const g0=suv?.62:.4,g1=suv?.98:.69;bx('chrome',2.5,2.6,g0,g1,-.36,.36);bx('tyre',2.52,2.606,g0+.03,g1-.03,-.33,.33);for(let k=-7;k<=7;k++)bx('chrome',2.52,2.616,g0+.03,g1-.03,k*.043-.007,k*.043+.007);
+ bx('tyre',2.48,2.585,lo+.06,lo+.15,-.62,.62);bx('tail',-2.6,-2.5,suv?.985:.815,suv?1.01:.84,-.5,.5);bx('white',-2.6,-2.5,.55,.66,-.24,.24);bx('tyre',-2.585,-2.45,lo+.07,lo+.18,-.45,.45);
+ if(suv)two(q=>put('chrome',new T.TubeGeometry(new T.CatmullRomCurve3([.1,-.8,-1.7].map(x=>new T.Vector3(x,lerp(F,x)+.05,q*.56))),16,.016,6)))}
 function tree(kit,x,z,h,r,y0=.25){for(let i=0;i<5;i++){const a=i*1.26,g=new T.CylinderGeometry(.02,.045,h*.7,5);g.translate(0,h*.35,0);g.rotateX(Math.sin(a)*.2);g.rotateZ(Math.cos(a)*.2);g.translate(x,y0,z);kit.put('bark',g)}
  for(let i=0;i<750;i++){const t=rn(),a=rn()*6.28,k=Math.sin(Math.min(1,t*1.15+.12)*Math.PI*.92),R=r*Math.sqrt(rn())*k,g=new T.PlaneGeometry(.17,.1);g.rotateX(rn()*3);g.rotateY(rn()*6);g.rotateZ(rn()*3);g.translate(x+Math.cos(a)*R,y0+h*(.25+t*.8),z+Math.sin(a)*R);kit.put(i%3?'leaf':'leafd',g)}}
 export function loadModel(){mats();
  // parking level
  let k=new Kit;const lot=[[0,-1.89],[21.44,-1.89],[21.44,28.02],[1.98,28.02],[1.98,23.06],[0,23.06]];k.poly('asphalt',lot,-.5,0);lower(k);core(k);
  k.poly('slab',[[2.1,.0],[19.44,0],[19.44,12],[2.1,12]],0,.03);
- const slots=[[.9,4.1],[5.0,7.7],[7.8,10.4],[11.05,13.65],[13.75,16.45],[17.35,20.55]];slots.forEach(([a,b],i)=>{for(const x of[a,b])k.b('line',x-.05,x+.05,15.4,20.6,0,.012);car(k,(a+b)/2,18.1,['carA','carB','carA','carC','carB','carA'][i],i%2?1:-1)});
+ const slots=[[.9,4.1],[5.0,7.7],[7.8,10.4],[11.05,13.65],[13.75,16.45],[17.35,20.55]];slots.forEach(([a,b],i)=>{for(const x of[a,b])k.b('line',x-.05,x+.05,15.4,20.6,0,.012);car(k,(a+b)/2,18.05,['carA','carB','carD','carA','carC','carB'][i],i===2||i===4?1:-1,i===1||i===3)});
  for(const[a,b]of[[2.3,5.2],[16.2,19.6]]){k.b('stone',a,b,24.2,26.4,0,.28);k.b('bark',a+.12,b-.12,24.32,26.28,.2,.3);tree(k,a+.9,25.3,2.7,.85);tree(k,b-.8,25.2,3.3,1)}
  for(const q of[[-.02,.13,-1.89,13.9],[21.3,21.46,-1.89,13.9],[0,21.44,-1.89,-1.74]]){k.b('conc',...q,0,1.2);k.b('slab',...q,1.2,1.24)}
  const ground=k.done('ground');

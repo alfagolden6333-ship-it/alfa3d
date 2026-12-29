@@ -111,6 +111,6 @@ async function boot(){
  shell=build();const ge=pm.fromEquirectangular(g0).texture;for(const k of['glass','dglass']){M[k].envMap=ge;M[k].emissive=new T.Color('#ffa95c');M[k].envMapIntensity=k==='glass'?1.7:1.2}uplight(M.white,1.15);uplight(M.stone,1.5);uplight(M.mesh,1.2);uplight(M.chevL,1.3);uplight(M.chevR,1.3);uplight(M.slat,1.3);S.add(shell);
  shell.updateMatrixWorld(true);const gs=[],ls=[];shell.traverse(o=>{if(!o.isMesh)return;const q=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone()).applyMatrix4(o.matrixWorld);for(const k of['uv','normal'])q.deleteAttribute(k);q.clearGroups();gs.push(q);if(!o.userData.rail)ls.push(new T.EdgesGeometry(o.geometry,28).applyMatrix4(o.matrixWorld))});
  const z=new T.Mesh(mergeGeometries(gs),zm);z.renderOrder=-1;X.add(z,new T.LineSegments(mergeGeometries(ls),lm));
- $('load').remove();size();new ResizeObserver(size).observe(stage);setNight(window.__startNight?1:0);setStage(0);ready=true;window.__setNight=setNight;window.__v={A,G,step,render,setStage,floor,pick,units,tick,R};
+ $('load').remove();size();new ResizeObserver(size).observe(stage);setNight(window.__startNight?1:0);setStage(0);ready=true;window.__setNight=setNight;window.__v={A,G,step,render,setStage,floor,pick,units,tick,R,cam:(a,b,c,d,e,f)=>{fly=null;cam.position.set(a,b,c);oc.target.set(d,e,f);cam.lookAt(d,e,f)}};
  if(!location.hash.includes('test'))R.setAnimationLoop(tick);window.__ok=1}
 boot().catch(e=>{console.error(e);const l=$('load');if(l)l.textContent='تعذر تحميل النموذج. حدّث الصفحة وجرّب مرة أخرى.'});
