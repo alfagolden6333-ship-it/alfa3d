@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.hash)</script><title>المبنى السكني</title>
+<meta name="description" content="المبنى السكني: جولة ثلاثية الأبعاد من الواجهة الخارجية إلى الأدوار والشقق.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="المبنى السكني"><meta property="og:description" content="جولة ثلاثية الأبعاد من الواجهة إلى الأدوار والشقق.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f1ebdf;--ink:#332e18;--panel:#fffaf5;--line:#d9d0b4;--on:#7a6d1f;--ont:#ffffff;--mute:#665e3c;--gold:#a29337}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:6px 14px}
+button[aria-pressed=true]{background:var(--on);color:var(--ont);border-color:var(--on)}
+:focus-visible{outline:3px solid #a29337;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{display:grid;grid-template-columns:340px minmax(0,1fr);height:100dvh}
+#side{background:var(--panel);padding:24px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+h1{font-size:32px;line-height:1.2;margin:0;font-weight:700}
+h2{font-size:15px;margin:0 0 8px;font-weight:500;color:var(--mute)}
+#floors,#units{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#units{grid-template-columns:1fr}#units button{text-align:start;display:flex;justify-content:space-between;align-items:center;gap:6px}
+#units b{font-size:16px;white-space:nowrap}
+#units span{font-size:15px;white-space:nowrap}#units span::before,.tag::before{content:'';display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);border:1px solid #fff;margin-inline-end:7px;vertical-align:-1px}#units button{padding-inline:10px}
+#info{border-top:1px solid var(--line);padding-top:14px}
+#info strong{display:block;font-size:34px;line-height:1.15}
+#info p{margin:6px 0 0;font-size:15px}
+input[type=range]{width:100%;height:44px;accent-color:#a29337;margin:0}
+.note{font-size:13px;color:var(--mute);margin:auto 0 0}
+#stage{position:relative;overflow:hidden}
+#stage canvas{display:block;touch-action:none}
+#stages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#stages button{padding:6px 4px;font-size:15px}#light{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#tour{width:100%;margin-top:8px;background:var(--gold);border-color:var(--gold);color:#14110a;font-weight:700}
+#tools{position:absolute;bottom:16px;inset-inline-start:16px;display:flex;gap:8px;flex-wrap:wrap}
+#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:10px}
+#load progress{width:220px;accent-color:#a29337}
+.tag{position:absolute;top:0;left:0;background:#5f5518;color:#fff;border:2px solid #fff;border-radius:999px;font-size:14px;font-weight:500;padding:2px 12px;min-height:34px;white-space:nowrap}
+.tag[hidden]{display:none}
+@media(max-width:760px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}#stage{order:-1}
+#side{padding:12px 14px;gap:10px;max-height:46dvh}h1{font-size:20px}#floors{grid-template-columns:repeat(4,auto)}#floors button{padding:6px 4px;font-size:14px}#info{padding-top:8px}#info strong{font-size:24px}.tag{font-size:13px;padding:1px 8px}#stages button{font-size:14px}#tour{margin-top:6px}.note{display:none}h2{margin-bottom:4px}#tools{bottom:10px}}
+</style>
+<div id="app">
+<aside id="side">
+<h1>المبنى السكني</h1>
+<div><h2>الدور</h2><div id="floors"></div></div>
+<div id="stbox"><h2>طريقة العرض</h2><div id="stages"><button data-s="0">الواجهة</button><button data-s="1">شفاف</button><button data-s="2">فصل الأدوار</button></div><div id="light"><button data-n="0" aria-pressed="true">نهارًا</button><button data-n="1" aria-pressed="false">ليلًا</button></div><button id="tour" aria-pressed="false">تشغيل الجولة</button></div>
+<div id="exbox"><h2><label for="ex">المسافة بين الأدوار</label></h2><input type="range" id="ex" min="0" max="100" value="70"></div>
+<div id="ubox" hidden><h2>الشقق، اختر شقة لتقريبها</h2><div id="units"></div></div>
+<div id="info" aria-live="polite"></div>
+<p class="note">الجدران والمساحات من المخطط المعماري. الأثاث والألوان وتوزيع المواقف للعرض التوضيحي.</p>
+</aside>
+<main id="stage"><div id="load"><div>جاري تحميل النموذج</div><progress id="pg" max="100" value="0"></progress></div>
+<div id="tools"><button id="spin" aria-pressed="true">دوران تلقائي</button><button id="top" aria-pressed="false">منظر علوي</button><button id="reset">إعادة الضبط</button></div></main>
+</div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js","three/addons/utils/BufferGeometryUtils.js":"./vendor/BufferGeometryUtils.js"}}</script>
+<script type="module" src="viewer.js"></script></body></html>
