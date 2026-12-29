@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.hash)</script><title>المبنى السكني</title>
-<meta name="description" content="المبنى السكني: جولة ثلاثية الأبعاد من الواجهة الخارجية إلى الأدوار والشقق.">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script>if(!/\/$|\.html$/.test(location.pathname))location.replace(location.pathname+"/"+location.hash)</script><title>مشروع الغيداء، شقق تمليك</title>
+<meta name="description" content="مشروع الغيداء، شقق تمليك: جولة ثلاثية الأبعاد من الواجهة الخارجية إلى الأدوار والشقق.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta property="og:title" content="المبنى السكني"><meta property="og:description" content="جولة ثلاثية الأبعاد من الواجهة إلى الأدوار والشقق.">
+<meta property="og:title" content="مشروع الغيداء، شقق تمليك"><meta property="og:description" content="جولة ثلاثية الأبعاد من الواجهة إلى الأدوار والشقق.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#f1ebdf;--ink:#332e18;--panel:#fffaf5;--line:#d9d0b4;--on:#7a6d1f;--ont:#ffffff;--mute:#665e3c;--gold:#a29337}
@@ -18,6 +18,7 @@ button[aria-pressed=true]{background:var(--on);color:var(--ont);border-color:var
 #app{display:grid;grid-template-columns:340px minmax(0,1fr);height:100dvh}
 #side{background:var(--panel);padding:24px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
 h1{font-size:32px;line-height:1.2;margin:0;font-weight:700}
+h1 small{display:block;font-size:.56em;font-weight:500;color:var(--on)}
 h2{font-size:15px;margin:0 0 8px;font-weight:500;color:var(--mute)}
 #floors,#units{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #units{grid-template-columns:1fr}#units button{text-align:start;display:flex;justify-content:space-between;align-items:center;gap:6px}
@@ -41,7 +42,7 @@ input[type=range]{width:100%;height:44px;accent-color:#a29337;margin:0}
 </style>
 <div id="app">
 <aside id="side">
-<h1>المبنى السكني</h1>
+<h1>مشروع الغيداء<small>شقق تمليك</small></h1>
 <div><h2>الدور</h2><div id="floors"></div></div>
 <div id="stbox"><h2>طريقة العرض</h2><div id="stages"><button data-s="0">الواجهة</button><button data-s="1">شفاف</button><button data-s="2">فصل الأدوار</button></div><div id="light"><button data-n="0" aria-pressed="true">نهارًا</button><button data-n="1" aria-pressed="false">ليلًا</button></div><button id="tour" aria-pressed="false">تشغيل الجولة</button></div>
 <div id="exbox"><h2><label for="ex">المسافة بين الأدوار</label></h2><input type="range" id="ex" min="0" max="100" value="70"></div>
